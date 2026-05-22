@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GHOST MACHINE v2</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/meters.css">
+</head>
+<body>
+
+  <!-- ── Header / Transport ──────────────────────────────────────── -->
+  <header class="app-header">
+    <span class="logo">GHOST MACHINE <span class="version">v2</span></span>
+
+    <div class="transport">
+      <button id="btnPlay" class="btn btn-primary">[ EXECUTE ]</button>
+
+      <div class="bpm-group">
+        <label>BPM</label>
+        <span id="bpmVal">120</span>
+        <input type="number" id="inputBpm" min="40" max="300" value="120">
+      </div>
+
+      <div class="master-vol-group">
+        <label>MASTER</label>
+        <input type="range" id="masterVol" min="0" max="1" step="0.01" value="0.8" style="width:90px; margin:0;">
+      </div>
+    </div>
+
+    <span class="status" id="statusBar">SUSPENDED — CLICK ANY CONTROL TO INIT</span>
+  </header>
+
+  <!-- ── Step indicator ─────────────────────────────────────────── -->
+  <div class="step-indicator">
+    <div class="step-dot" id="step-dot-0"></div>
+    <div class="step-dot" id="step-dot-1"></div>
+    <div class="step-dot" id="step-dot-2"></div>
+    <div class="step-dot" id="step-dot-3"></div>
+    <div class="step-dot" id="step-dot-4"></div>
+    <div class="step-dot" id="step-dot-5"></div>
+    <div class="step-dot" id="step-dot-6"></div>
+    <div class="step-dot" id="step-dot-7"></div>
+    <div class="step-dot" id="step-dot-8"></div>
+    <div class="step-dot" id="step-dot-9"></div>
+    <div class="step-dot" id="step-dot-10"></div>
+    <div class="step-dot" id="step-dot-11"></div>
+    <div class="step-dot" id="step-dot-12"></div>
+    <div class="step-dot" id="step-dot-13"></div>
+    <div class="step-dot" id="step-dot-14"></div>
+    <div class="step-dot" id="step-dot-15"></div>
+  </div>
+
+  <!-- ── Measurement row — always visible ───────────────────────── -->
+  <section class="meters-row">
+
+    <div class="meter-block scope-block">
+      <div class="meter-label">SCOPE</div>
+      <canvas id="scopeCanvas" width="880" height="120"></canvas>
+    </div>
+
+    <div class="meter-block spectrum-block">
+      <div class="meter-label">SPECTRUM</div>
+      <canvas id="spectrumCanvas" width="880" height="120"></canvas>
+    </div>
+
+    <div class="meter-block level-block">
+      <div class="meter-label">LEVEL</div>
+      <div class="level-bars">
+        <div class="level-bar-wrap">
+          <div class="level-bar" id="levelBarL"></div>
+          <div class="level-val" id="levelValL">-∞</div>
+        </div>
+        <div class="level-bar-wrap">
+          <div class="level-bar" id="levelBarR"></div>
+          <div class="level-val" id="levelValR">-∞</div>
+        </div>
+      </div>
+      <div class="meter-sublabel">L / R</div>
+    </div>
+
+    <div class="meter-block gr-block">
+      <div class="meter-label">GR</div>
+      <div class="gr-bar-wrap">
+        <div class="level-bar gr" id="grBar"></div>
+        <div class="level-val" id="grVal">0.0</div>
+      </div>
+      <div class="meter-sublabel">LIMIT</div>
+    </div>
+
+    <div class="meter-block corr-block">
+      <div class="meter-label">PHASE</div>
+      <div class="correlation-display">
+        <div class="corr-needle" id="corrNeedle"></div>
+      </div>
+      <div class="corr-scale">
+        <span>-1</span><span>0</span><span>+1</span>
+      </div>
+      <div class="level-val" id="corrVal" style="position:static; background:none; border:none; padding:0; text-align:center;">+1.00</div>
+      <div class="meter-sublabel">CORR</div>
+    </div>
+
+  </section>
+
+  <!-- ── Channel strips — Phase 2 ───────────────────────────────── -->
+  <section class="channel-strips" id="channelStrips">
+    <div class="phase-placeholder">CHANNEL STRIPS — PHASE 2</div>
+  </section>
+
+  <!-- ── Master bus controls ────────────────────────────────────── -->
+  <section class="master-bus-ui">
+    <div class="master-section-label">MASTER BUS</div>
+
+    <div class="master-controls">
+      <div class="ctrl-group">
+        <label>LOW SHELF — 280 Hz</label>
+        <input type="range" id="masterEqLow" min="-12" max="12" step="0.5" value="5">
+        <span class="ctrl-val" id="masterEqLowVal">+5.0 dB</span>
+      </div>
+      <div class="ctrl-group">
+        <label>PEAK — 1.2 kHz</label>
+        <input type="range" id="masterEqMid" min="-12" max="12" step="0.5" value="0">
+        <span class="ctrl-val" id="masterEqMidVal">0.0 dB</span>
+      </div>
+      <div class="ctrl-group">
+        <label>HIGH SHELF — 3.5 kHz</label>
+        <input type="range" id="masterEqHigh" min="-12" max="12" step="0.5" value="12">
+        <span class="ctrl-val" id="masterEqHighVal">+12.0 dB</span>
+      </div>
+      <div class="ctrl-group">
+        <label>LIMITER CEILING</label>
+        <input type="range" id="limiterThresh" min="-20" max="0" step="0.5" value="-1">
+        <span class="ctrl-val" id="limiterThreshVal">-1.0 dBFS</span>
+      </div>
+    </div>
+
+    <div class="master-bypass-group">
+      <button class="btn btn-small" id="btnEqBypass">EQ ON</button>
+      <button class="btn btn-small" id="btnLimBypass">LIM ON</button>
+      <button class="btn btn-small" id="btnTestTone">TEST TONE</button>
+    </div>
+  </section>
+
+  <!-- ── Sequencer — Phase 3 ────────────────────────────────────── -->
+  <section class="sequencer-ui" id="sequencerUI">
+    <div class="phase-placeholder">SEQUENCER — PHASE 3</div>
+  </section>
+
+  <!-- ── State injection (Genesis export writes here) ───────────── -->
+  <script id="ghost-state" type="application/json">{}</script>
+
+  <!-- ── ES modules (needs local server — file:// CORS blocks imports) ── -->
+  <script type="module" src="core/main.js"></script>
+
+</body>
+</html>
