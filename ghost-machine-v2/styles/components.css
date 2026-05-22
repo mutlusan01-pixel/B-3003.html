@@ -1,0 +1,62 @@
+/* ─── Buttons ────────────────────────────────────────────────────── */
+.btn {
+  font-family: var(--font);
+  background: none;
+  border: 1px solid #444;
+  color: var(--bright);
+  cursor: pointer;
+  padding: 8px 14px;
+  min-height: 36px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  outline: none;
+  transition: border-color 0.1s, color 0.1s, box-shadow 0.1s;
+}
+.btn:hover { border-color: var(--green); color: var(--green); }
+.btn.active { color: var(--red); border-color: var(--red); box-shadow: inset 0 0 8px rgba(255,48,48,0.15); }
+.btn.bypassed { color: var(--text2); border-color: var(--line2); box-shadow: none; }
+
+.btn-primary { border-color: #555; }
+
+.btn-small {
+  padding: 5px 12px;
+  min-height: 28px;
+  font-size: 9px;
+}
+
+/* ─── Range sliders ──────────────────────────────────────────────── */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+  outline: none;
+  margin: 10px 0;
+  touch-action: none;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #2a2a30;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 20px;
+  width: 14px;
+  margin-top: -9px;
+  background: var(--bright);
+  border: 1px solid #000;
+  border-radius: 2px;
+  cursor: ew-resize;
+  transition: background 0.1s;
+}
+input[type=range]:focus::-webkit-slider-thumb { background: var(--green); }
+
+input[type=range]::-moz-range-track { height: 2px; background: #2a2a30; }
+input[type=range]::-moz-range-thumb {
+  height: 20px;
+  width: 14px;
+  background: var(--bright);
+  border: 1px solid #000;
+  border-radius: 2px;
+  cursor: ew-resize;
+}

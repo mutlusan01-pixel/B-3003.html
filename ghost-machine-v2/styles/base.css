@@ -1,0 +1,44 @@
+:root {
+  --green:   #3aff7a;
+  --yellow:  #ffcc00;
+  --red:     #ff3030;
+  --cyan:    #00e5ff;
+  --purple:  #cc88ff;
+  --blue:    #8888ff;
+  --amber:   #ff9900;
+  --orange:  #ff6600;
+
+  --bg:      #0a0a0c;
+  --bg2:     #111214;
+  --bg3:     #161618;
+  --line:    #1e1e22;
+  --line2:   #252528;
+  --text:    #666;
+  --text2:   #3a3a40;
+  --bright:  #d1d1d6;
+
+  --font:    'Courier New', 'Fira Code', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 11px;
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  gap: 6px;
+}

@@ -1,0 +1,202 @@
+/* ─── App header ─────────────────────────────────────────────────── */
+.app-header {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--bright);
+  letter-spacing: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.logo .version { color: var(--green); font-size: 9px; }
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.bpm-group,
+.master-vol-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bpm-group label,
+.master-vol-group label {
+  font-size: 8px;
+  color: var(--text2);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bpm-group input[type=number] {
+  width: 52px;
+  background: var(--bg);
+  border: 1px solid #333;
+  color: var(--bright);
+  font-family: var(--font);
+  font-size: 14px;
+  padding: 3px 6px;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.bpm-group input[type=number]::-webkit-inner-spin-button,
+.bpm-group input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+#bpmVal {
+  font-size: 16px;
+  color: var(--bright);
+  min-width: 32px;
+}
+
+.status {
+  font-size: 8px;
+  color: var(--text2);
+  letter-spacing: 1px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ─── Step indicator row ─────────────────────────────────────────── */
+.step-indicator {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+}
+.step-dot {
+  flex: 1;
+  height: 6px;
+  background: var(--line2);
+  border-radius: 1px;
+  transition: background 0.04s;
+}
+.step-dot.active { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.step-dot:nth-child(4n+1) { background: var(--line2); }
+.step-dot.active:nth-child(4n+1) { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+/* ─── Meters row ─────────────────────────────────────────────────── */
+.meters-row {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.meter-block {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scope-block    { flex: 2.5; min-width: 0; }
+.spectrum-block { flex: 2.5; min-width: 0; }
+.level-block    { flex: 0 0 56px; }
+.gr-block       { flex: 0 0 46px; }
+.corr-block     { flex: 0 0 80px; }
+
+.meter-label {
+  font-size: 7px;
+  color: var(--text2);
+  letter-spacing: 2px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.meter-sublabel {
+  font-size: 7px;
+  color: var(--text2);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ─── Channel strips (Phase 2 placeholder) ───────────────────────── */
+.channel-strips {
+  width: 100%;
+  max-width: 960px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+}
+
+/* ─── Master bus panel ───────────────────────────────────────────── */
+.master-bus-ui {
+  width: 100%;
+  max-width: 960px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+.master-section-label {
+  font-size: 8px;
+  color: var(--text2);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.master-controls {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 130px;
+  flex: 1;
+}
+.ctrl-group label {
+  font-size: 8px;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.ctrl-val {
+  font-size: 9px;
+  color: var(--bright);
+}
+.master-bypass-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ─── Sequencer placeholder ──────────────────────────────────────── */
+.sequencer-ui {
+  width: 100%;
+  max-width: 960px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+}
+
+/* ─── Phase placeholder ──────────────────────────────────────────── */
+.phase-placeholder {
+  padding: 18px;
+  text-align: center;
+  color: var(--text2);
+  font-size: 9px;
+  letter-spacing: 3px;
+  border: 1px dashed var(--line);
+  margin: 8px;
+}

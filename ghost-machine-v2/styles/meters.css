@@ -1,0 +1,108 @@
+/* ─── Scope + Spectrum canvases ──────────────────────────────────── */
+#scopeCanvas,
+#spectrumCanvas {
+  display: block;
+  width: 100%;
+  height: 120px;
+  background: #000;
+  border: 1px solid var(--line);
+}
+
+/* ─── Level bars (L / R) ─────────────────────────────────────────── */
+.level-bars {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.level-bar-wrap {
+  flex: 1;
+  position: relative;
+  height: 90px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.level-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: var(--green);
+  /* no transition — real-time meter needs instant response */
+}
+
+.level-bar.gr {
+  background: var(--yellow);
+}
+
+.level-val {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8px;
+  color: var(--bright);
+  pointer-events: none;
+  background: rgba(10,10,12,0.75);
+  padding: 1px 0;
+  letter-spacing: 0;
+}
+
+/* ─── GR meter ───────────────────────────────────────────────────── */
+.gr-bar-wrap {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+/* ─── Correlation meter ──────────────────────────────────────────── */
+.correlation-display {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.corr-needle {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--cyan);
+  left: 50%;
+  transform: translateX(-50%);
+  /* smooth but fast needle movement */
+  transition: left 0.08s linear, background 0.2s;
+}
+
+.corr-scale {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 7px;
+  color: var(--text2);
+  pointer-events: none;
+}
+
+/* Tick marks at -1, 0, +1 */
+.correlation-display::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line2);
+}
